@@ -1,74 +1,135 @@
 {
     "name": "Colored Toggles",
-    "version": "v1.6",
-    "author": "SuchMeme",
-    "target": "System-Wide",
+    "author": "SuchMeme, Leozito",
+    "version": "2.0",
     "description": "Colors all toggles, sliders and progress bars in the system ui to a specified color or gradient",
-    "inject": {
-        "shared.css": [
-            "QuickAccess", "SP", "MainMenu"
-        ] 
+    "target": "System-Wide",
+    "manifest_version": 9,
+    "tabs": {
+        "default": [ "bigpicture", "MainMenu", "QuickAccess" ]
     },
-    "manifest_version": 3,
+    "inject": {
+        "shared.css": []
+    },
     "patches": {
-        "Theme Color": {
+        "Toggles Color": {
             "default": "Orange",
             "type": "dropdown",
             "values": {
                 "Red": {
-                    "colors/red.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "red" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
-                "Orange": {},
+                "Orange": {
+                    "--colored-toggles-main-color": [ "orange" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
+                },
                 "Yellow": {
-                    "colors/yellow.css": ["QuickAccess", "SP", "MainMenu"]
-                },
-                "Green": {
-                    "colors/green.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "yellow" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
                 "Lime": {
-                    "colors/lime.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "lime" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
+                },
+                "Green": {
+                    "--colored-toggles-main-color": [ "green" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
                 "Blue": {
-                    "colors/blue.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "blue" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
                 "Indigo": {
-                    "colors/indigo.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "indigo" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
                 "Magenta": {
-                    "colors/magenta.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "magenta" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
                 "Gradient RGB": {
-                    "colors/gradient_rgb.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "red" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
                 "Gradient Deck": {
-                    "colors/gradient_deck.css": ["QuickAccess", "SP", "MainMenu"]
+                    "--colored-toggles-main-color": [ "linear-gradient(138deg, #009fff, #ff1965, #b9b500)" ],
+                    "--colored-toggles-static-color": [ "#009fff" ]
                 },
-                "Gray": {
-                    "colors/gray.css": ["QuickAccess", "SP", "MainMenu"]
+                "Grey": {
+                    "--colored-toggles-main-color": [ "grey" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
                 },
                 "White": {
-                    "colors/white.css": ["QuickAccess", "SP", "MainMenu"]
+                    "assets/white-fix.css": [],
+                    "--colored-toggles-main-color": [ "white" ],
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
+                },
+                "Custom": {
+                    "--colored-toggles-static-color": [ "--colored-toggles-main-color" ]
+                },
+                "Custom Gradient": {
+                    "assets/gradient.css": []
+                }
+            },
+            "components": [
+                {
+                    "name": "Color",
+                    "type": "color-picker",
+                    "on": "Custom",
+                    "default": "purple",
+                    "css_variable": "--colored-toggles-main-color",
+                    "tabs": []
+                },
+                {
+                    "name": "Gradient Color 1",
+                    "type": "color-picker",
+                    "on": "Custom Gradient",
+                    "default": "#bd5ece",
+                    "css_variable": "--colored-toggles-gradient-color-a",
+                    "tabs": []
+                },
+                {
+                    "name": "Gradient Color 2",
+                    "type": "color-picker",
+                    "on": "Custom Gradient",
+                    "default": "#2ab1ac",
+                    "css_variable": "--colored-toggles-gradient-color-b",
+                    "tabs": []
+                }
+            ]
+        },
+        "Animated Background" :{
+            "type": "checkbox",
+            "default": "Yes",
+            "values": {
+                "No": {},
+                "Yes": { "assets/animation.css": [] }
+            }
+        },
+        "Text Color": {
+            "type": "dropdown",
+            "default": "White",
+            "values": {
+                "White": {
+                    "--colored-toggles-friends-text-color": [ "white" ]
+                },
+                "Black": {
+                    "--colored-toggles-friends-text-color": [ "black" ]
                 },
                 "Custom": {}
             },
             "components": [
                 {
-                    "name": "Main Color",
-                    "type": "color-picker",
-                    "on": "Custom",
-                    "default": "#f00",
-                    "css_variable": "colored-toggles-main-color",
-                    "tabs": ["QuickAccess", "SP", "MainMenu"]
-                },
-                {
                     "name": "Text Color",
                     "type": "color-picker",
                     "on": "Custom",
-                    "default": "#000",
-                    "css_variable": "colored-toggles-friends-text-color",
-                    "tabs": ["QuickAccess", "SP", "MainMenu"]
+                    "default": "#FFFFFF",
+                    "css_variable": "--colored-toggles-friends-text-color",
+                    "tabs": []
                 }
             ]
         }
-    }
+    },
+    "id": "c92da09f-2b7a-40bc-a980-25467550cd2f"
 }
