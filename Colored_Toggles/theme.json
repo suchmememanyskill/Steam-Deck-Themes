@@ -12,7 +12,7 @@
         "shared.css": []
     },
     "patches": {
-        "Toggles Color": {
+        "Theme Color": {
             "default": "Orange",
             "type": "dropdown",
             "values": {
@@ -78,10 +78,10 @@
             },
             "components": [
                 {
-                    "name": "Color",
+                    "name": "Main Color",
                     "type": "color-picker",
                     "on": "Custom",
-                    "default": "purple",
+                    "default": "#FF8000",
                     "css_variable": "--colored-toggles-main-color",
                     "tabs": []
                 },
@@ -103,7 +103,7 @@
                 }
             ]
         },
-        "Animated Background" :{
+        "Animated Gradient" :{
             "type": "checkbox",
             "default": "Yes",
             "values": {
