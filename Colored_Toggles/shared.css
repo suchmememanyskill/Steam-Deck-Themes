@@ -1,11 +1,3 @@
-:root {
-	--colored-toggles-main-color: orange;
-	--colored-toggles-static-color: var(--colored-toggles-main-color);
-	--colored-toggles-friends-text-color: black;
-	--colored-toggles-animation: none;
-	--gpColor-Blue: var(--colored-toggles-main-color) !important;
-}
-
 /* Toggle that is on */
 .gamepaddialog_ToggleRail_2JtC3::before {
 	background: var(--colored-toggles-main-color);
@@ -127,4 +119,15 @@ button.gamepaddialog_Button_1kn70.DialogButton.gpfocus.Primary, button.gamepaddi
 .BasicUI .appdetailsachievementssection_AchievementProgressContainer_3ns91 .appdetailsachievementssection_AchievementProgress_3Rm36 {
 	background: var(--colored-toggles-main-color);
 	animation: var(--colored-toggles-animation);
+}
+
+/* Main Menu Marker */
+[class*=_2w9TpQwxU7vcwaAbf3KGv_] [class*=_1uLVHdiiCg78BRnhqLxUID] {
+	background: var(--colored-toggles-main-color);
+	animation: var(--colored-toggles-animation);
+}
+
+/* Download button */
+._21P7c4MWmsU2QSZeL-uyZo.gpfocus ._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled svg {
+	color: var(--colored-toggles-friends-text-color);
 }
